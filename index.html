@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Clicca il Cerchio - Telegram Game</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; background: #f0f0f0; margin: 0; padding: 0; }
+  #game { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: #fff; }
+  #circle {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: #4CAF50;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  #score, #timer {
+    font-size: 24px;
+    margin: 10px;
+  }
+  #startBtn {
+    padding: 10px 20px;
+    font-size: 20px;
+    margin-top: 20px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>Clicca il Cerchio!</h1>
+<div id="score">Punteggio: 0</div>
+<div id="timer">Tempo: 30</div>
+<div id="game">
+  <div id="circle" style="display:none;"></div>
+</div>
+<button id="startBtn">Inizia Gioco</button>
+
+<script>
+  const circle = document.getElementById('circle');
+  const scoreDisplay = document.getElementById('score');
+  const timerDisplay = document.getElementById('timer');
+  const startBtn = document.getElementById('startBtn');
+  const gameArea = document.getElementById('game');
+
+  let score = 0;
+  let timeLeft = 30;
+  let gameInterval, timerInterval;
+
+  function randomPosition() {
+    const maxX = gameArea.clientWidth - circle.offsetWidth;
+    const maxY = gameArea.clientHeight - circle.offsetHeight;
+    const x = Math.floor(Math.random() * maxX);
+    const y = Math.floor(Math.random() * maxY);
+    return { x, y };
+  }
+
+  function moveCircle() {
+    const pos = randomPosition();
+    circle.style.left = pos.x + 'px';
+    circle.style.top = pos.y + 'px';
+  }
+
+  function startGame() {
+    score = 0;
+    timeLeft = 30;
+    scoreDisplay.textContent = 'Punteggio: 0';
+    timerDisplay.textContent = 'Tempo: 30';
+    startBtn.style.display = 'none';
+    circle.style.display = 'block';
+
+    moveCircle();
+
+    circle.onclick = () => {
+      score++;
+      scoreDisplay.textContent = 'Punteggio: ' + score;
+      moveCircle();
+    };
+
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      timerDisplay.textContent = 'Tempo: ' + timeLeft;
+      if (timeLeft <= 0) {
+        endGame();
+      }
+    }, 1000);
+  }
+
+  function endGame() {
+    clearInterval(timerInterval);
+    circle.style.display = 'none';
+    startBtn.style.display = 'inline-block';
+    alert('Tempo scaduto! Il tuo punteggio è: ' + score);
+  }
+
+  startBtn.addEventListener('click', startGame);
+</script>
+
+</body>
+</html>
